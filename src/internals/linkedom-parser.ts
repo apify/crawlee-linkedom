@@ -17,7 +17,7 @@ export interface LinkeDOMParseResult {
  * A {@apilink DOMParser} backed by [linkedom](https://www.npmjs.com/package/linkedom). Pass it to a
  * {@apilink DOMCrawler} to get the crawling context {@apilink LinkeDOMCrawler} provides.
  */
-export function linkedomParser(): DOMParser<LinkeDOMParseResult> {
+export function linkedomParser(): DOMParser<LinkeDOMParseResult, NodeListOf<Element>, Element> {
     const parser = new LinkeDOMParser();
 
     return {
@@ -38,7 +38,8 @@ export function linkedomParser(): DOMParser<LinkeDOMParseResult> {
             };
         },
         extractLinks: ({ window }, selector, baseUrl) => extractUrlsFromWindow(window, selector, baseUrl),
-        select: ({ document }, selector) => document.querySelectorAll(selector),
+        querySelectorAll: ({ document }, selector) => document.querySelectorAll(selector),
+        querySelectorOne: ({ document }, selector) => document.querySelector(selector) ?? undefined,
     };
 }
 

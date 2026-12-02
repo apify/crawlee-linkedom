@@ -4,7 +4,6 @@ import type {
     ErrorHandler,
     GetUserDataFromRequest,
     HttpCrawlerOptions,
-    InternalHttpHook,
     RequestHandler,
     RouterHandler,
     RouterRoutes,
@@ -30,23 +29,21 @@ export interface LinkeDOMCrawlerOptions<
     JSONData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
     Routes extends Record<keyof Routes, Dictionary> = Record<string, UserData>,
     StatisticStateExtension extends object = {},
-> extends HttpCrawlerOptions<
-    LinkeDOMCrawlingContext<UserData, JSONData>,
-    ContextExtension,
-    ExtendedContext,
-    Routes,
-    StatisticStateExtension
+> extends Omit<
+    HttpCrawlerOptions<
+        LinkeDOMCrawlingContext<UserData, JSONData>,
+        ContextExtension,
+        ExtendedContext,
+        Routes,
+        StatisticStateExtension
+    >,
+    'contextPipelineBuilder'
 > {}
-
-export type LinkeDOMHook<
-    UserData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
-    JSONData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
-> = InternalHttpHook<LinkeDOMCrawlingContext<UserData, JSONData>>;
 
 export interface LinkeDOMCrawlingContext<
     UserData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
     JSONData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
-> extends DOMCrawlingContext<LinkeDOMParseResult, UserData, JSONData> {}
+> extends DOMCrawlingContext<LinkeDOMParseResult, NodeListOf<Element>, Element, UserData, JSONData> {}
 
 export type LinkeDOMRequestHandler<
     UserData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
@@ -134,7 +131,15 @@ export class LinkeDOMCrawler<
         GetUserDataFromRequest<LinkeDOMCrawlingContext['request']>
     >,
     StatisticStateExtension extends object = {},
-> extends DOMCrawler<LinkeDOMParseResult, ContextExtension, ExtendedContext, Routes, StatisticStateExtension> {
+> extends DOMCrawler<
+    LinkeDOMParseResult,
+    NodeListOf<Element>,
+    Element,
+    ContextExtension,
+    ExtendedContext,
+    Routes,
+    StatisticStateExtension
+> {
     constructor(
         options: LinkeDOMCrawlerOptions<
             ContextExtension,
