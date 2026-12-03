@@ -1,3 +1,21 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+<!-- git-cliff-unreleased-start -->
+
+<!-- git-cliff-unreleased-end -->
+
+## [4.0.0](https://github.com/apify/crawlee-linkedom/releases/tag/v4.0.0) (2026-12-03)
+
+### 🚀 Features
+
+- Extract @crawlee/linkedom into its own repository ([34b933a](https://github.com/apify/crawlee-linkedom/commit/34b933a686fbd2d591d5f018937b3363938a0d16)) by [@barjin](https://github.com/barjin)
+
+### 🐛 Bug Fixes
+
+- Pin @crawlee/http to a version that actually exports DOMCrawler ([#1](https://github.com/apify/crawlee-linkedom/pull/1)) ([6ec1bda](https://github.com/apify/crawlee-linkedom/commit/6ec1bda1ac5f792374fd2108b105287d80067724)) by [@barjin](https://github.com/barjin)
+
 # Change Log
 
 All notable changes to this project will be documented in this file.
