@@ -67,7 +67,7 @@
     "devDependencies": {
         "@apify/oxlint-config": "^0.4.1",
         "@apify/tsconfig": "^0.2.0",
-        "@types/node": "^24.0.0",
+        "@types/node": "^26.0.0",
         "oxfmt": "^0.81.0",
         "oxlint": "^1.96.0",
         "oxlint-tsgolint": "^7.0.2009",
