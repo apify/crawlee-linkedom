@@ -40,7 +40,7 @@
         "url": "https://github.com/apify/crawlee-linkedom/issues"
     },
     "homepage": "https://crawlee.dev",
-    "packageManager": "pnpm@11.22.0",
+    "packageManager": "pnpm@12.26.0",
     "scripts": {
         "build": "pnpm clean && pnpm compile",
         "clean": "rimraf ./dist",
